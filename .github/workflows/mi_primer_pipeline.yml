@@ -1,0 +1,25 @@
+name: Mi Primer Pipeline de Prueba
+
+# ¿Cuándo se ejecuta? Cuando hagamos un push a la rama 'main'
+on:
+  push:
+    branches: [ "main" ]
+
+# ¿Qué tareas va a hacer?
+jobs:
+  saludo_y_entorno:
+    # Levanta una máquina virtual con Linux (Ubuntu) en la nube de GitHub
+    runs-on: ubuntu-latest
+
+    steps:
+    # Paso 1: Descarga el código de tu repositorio dentro de esa máquina virtual
+    - name: Descargar codigo
+      uses: actions/checkout@v4
+
+    # Paso 2: Ejecuta un comando simple para tirar un saludo en consola
+    - name: Correr un saludo
+      run: echo "¡Hola Emiliano! El pipeline está funcionando en vivo."
+
+    # Paso 3: Revisa qué versión de PHP viene instalada en este entorno virtual
+    - name: Chequear version de PHP
+      run: php -v
